@@ -271,7 +271,7 @@ void GUI::Init()
             }
 
             // do not remove
-            if (ImGui::TabItemButton("Made by Sarah (@ustruct on Discord)"))
+            if (ImGui::TabItemButton("Made by Sarah (@sarahmeowchi on Discord)"))
                 ImGui::EndTabItem();
 
             ImGui::EndTabBar();
