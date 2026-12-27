@@ -249,18 +249,19 @@ void AFortInventory::RemoveWeaponAbilities(AActor* Weapon__Uncasted)
 void AFortInventory::Remove(FGuid Guid)
 {
     auto ItemEntryIdx = Inventory.ReplicatedEntries.SearchIndex([&](FFortItemEntry& entry) { return entry.ItemGuid == Guid; }, FFortItemEntry::Size());
-    auto& ItemEntry = Inventory.ReplicatedEntries.Get(ItemEntryIdx, FFortItemEntry::Size());
-    auto EntryDef = ItemEntry.ItemDefinition;
+    const UFortItemDefinition* EntryDef = nullptr;
+    if (ItemEntryIdx != -1)
+        EntryDef = Inventory.ReplicatedEntries.Get(ItemEntryIdx, FFortItemEntry::Size()).ItemDefinition;
 
     auto ItemInstanceIdx = Inventory.ItemInstances.SearchIndex([&](UFortWorldItem* entry) { return entry->ItemEntry.ItemGuid == Guid; });
-    auto ItemInstance = Inventory.ItemInstances.Search([&](UFortWorldItem* entry) { return entry->ItemEntry.ItemGuid == Guid; });
+    UFortWorldItem* Instance = nullptr;
+    if (ItemInstanceIdx != -1)
+        Instance = Inventory.ItemInstances[ItemInstanceIdx];
 
     if (ItemEntryIdx != -1)
         Inventory.ReplicatedEntries.Remove(ItemEntryIdx, FFortItemEntry::Size());
     if (ItemInstanceIdx != -1)
         Inventory.ItemInstances.Remove(ItemInstanceIdx);
-
-    auto Instance = ItemInstance ? *ItemInstance : nullptr;
 
     auto PlayerController = (AFortPlayerControllerAthena*)Owner;
     if (VersionInfo.FortniteVersion < 3 && ItemEntryIdx != -1)
