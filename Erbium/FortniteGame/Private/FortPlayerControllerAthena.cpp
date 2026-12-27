@@ -891,6 +891,9 @@ void AFortPlayerControllerAthena::ServerAttemptInventoryDrop(UObject* Context, F
         return;
     auto Item = *ItemP;
 
+    if (Count <= 0 || Count > itemEntry->Count)
+        return;
+
     itemEntry->Count -= Count;
 
     FVector FinalLoc = PlayerController->Pawn->K2_GetActorLocation();
